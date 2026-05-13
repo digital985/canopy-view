@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canopy View Hotel - Infinite Luxury</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- CORE VARIABLES & RESET --- */
+        :root {
+            --primary: #1a252f;
+            --primary-dark: #121a21;
+            --accent: #d35400; 
+            --bg-light: #fdfdfd;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-main); background: var(--bg-light); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+        img { max-width: 100%; display: block; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 6rem 0; }
+        .text-center { text-align: center; }
+
+        /* Scroll Animations */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* --- HEADER & LOGO --- */
+        header { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 1.5rem 0; transition: var(--transition); background: transparent; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        header.scrolled { background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,0.05); padding: 1rem 0; border-bottom: none; }
+        header.scrolled .logo-text, header.scrolled .nav-links a { color: var(--primary); }
+        header.scrolled .logo-icon path { fill: var(--accent); }
+        header.scrolled .logo-tagline { color: var(--text-muted); }
+        
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo-container { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
+        .logo-icon { width: 32px; height: 32px; transition: var(--transition); }
+        .logo-icon path { fill: var(--white); transition: var(--transition); }
+        .logo-text-wrapper { display: flex; flex-direction: column; }
+        .logo-text { font-size: 1.4rem; font-weight: 700; color: var(--white); font-family: 'Inter', sans-serif; transition: var(--transition); letter-spacing: 1px; text-transform: uppercase; }
+        .logo-tagline { font-size: 0.65rem; color: #e2e8f0; letter-spacing: 3px; text-transform: uppercase; transition: var(--transition); }
+        
+        .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+        .nav-links a { color: var(--white); text-decoration: none; font-weight: 500; font-size: 0.95rem; transition: var(--transition); text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* --- HERO SECTION --- */
+        .hero { 
+            height: 100vh; 
+            position: relative; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            justify-content: center; 
+            background: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; 
+        }
+        
+        .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.7) 100%); z-index: 1; }
+        
+        .hero-content { position: relative; z-index: 2; text-align: center; color: var(--white); max-width: 800px; padding: 0 20px; margin-top: -5vh; }
+        
+        .welcome-badge { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 3px; color: var(--accent); font-weight: 600; margin-bottom: 1.5rem; display: block; }
+        .hero h1 { font-size: 4.5rem; line-height: 1.1; margin-bottom: 1.5rem; text-shadow: 0 4px 12px rgba(0,0,0,0.3); font-weight: 500; }
+        .hero p { font-size: 1.25rem; font-weight: 300; margin-bottom: 2rem; text-shadow: 0 2px 4px rgba(0,0,0,0.3); color: #e2e8f0; }
+
+        /* --- BOOKING WIDGET --- */
+        .booking-wrapper { position: absolute; bottom: 0; left: 0; width: 100%; z-index: 10; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(15px); border-top: 1px solid rgba(255,255,255,0.2); padding: 1.5rem 0; box-shadow: 0 -10px 30px rgba(0,0,0,0.1); }
+        .booking-widget { display: flex; gap: 1.5rem; justify-content: center; align-items: flex-end; flex-wrap: wrap; }
+        
+        .input-group { display: flex; flex-direction: column; text-align: left; min-width: 180px; }
+        .input-group label { font-size: 0.75rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+        .input-group input, .input-group select { padding: 0.8rem 0; border: none; border-bottom: 2px solid #e2e8f0; background: transparent; font-family: inherit; font-size: 1.1rem; color: var(--text-main); outline: none; transition: border-color 0.3s; font-weight: 500; cursor: pointer; }
+        .input-group input:focus, .input-group select:focus { border-bottom-color: var(--accent); }
+        
+        .btn-primary { background: var(--accent); color: var(--white); padding: 1rem 2.5rem; border-radius: 4px; border: none; cursor: pointer; font-weight: 600; font-size: 1rem; transition: var(--transition); letter-spacing: 1px; text-transform: uppercase; }
+        .btn-primary:hover { background: #b84700; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(211, 84, 0, 0.3); }
+
+        /* --- ROOMS SECTION --- */
+        .section-title { font-size: 2.8rem; margin-bottom: 1rem; color: var(--primary); }
+        .section-subtitle { color: var(--text-muted); margin-bottom: 3.5rem; font-size: 1.15rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .grid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2.5rem; }
+        
+        .room-card { background: var(--white); border-radius: 0; overflow: hidden; border: 1px solid #eaeaea; transition: var(--transition); }
+        .room-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); border-color: transparent; }
+        .img-wrapper { overflow: hidden; height: 280px; position: relative; }
+        .img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; }
+        .room-card:hover .img-wrapper img { transform: scale(1.05); }
+        
+        .room-details { padding: 2rem; text-align: center; }
+        .room-details h3 { font-size: 1.6rem; margin-bottom: 0.5rem; color: var(--primary); }
+        .room-price { font-size: 1.1rem; color: var(--accent); font-weight: 600; margin-bottom: 1.5rem; }
+        .room-price span { font-size: 0.9rem; color: var(--text-muted); font-weight: 400; }
+        
+        .amenities-list { list-style: none; margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.8rem; color: var(--text-muted); font-size: 0.95rem; }
+        .btn-outline { border: 1px solid var(--primary); color: var(--primary); background: transparent; padding: 0.8rem 2rem; cursor: pointer; transition: var(--transition); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; }
+        .btn-outline:hover { background: var(--primary); color: var(--white); }
+
+        /* --- FOOTER & CONTACT SECTION --- */
+        footer { background-color: var(--primary-dark); color: #e2e8f0; padding: 5rem 0 2rem; margin-top: 4rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 3rem; text-align: center; margin-bottom: 3rem; }
+        
+        .footer-col h4 { font-size: 1.5rem; color: var(--white); margin-bottom: 1.5rem; font-weight: 500; font-family: 'Inter', sans-serif; }
+        .footer-col p { margin-bottom: 0.8rem; font-size: 1.05rem; font-weight: 300; color: #cbd5e1; }
+        .footer-col a { color: #cbd5e1; text-decoration: none; transition: color 0.2s; }
+        .footer-col a:hover { color: var(--accent); }
+        
+        /* Book on platforms */
+        .partner-links { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+        .partner-btn { background: var(--white); padding: 0.8rem 1.5rem; width: 220px; border-radius: 4px; display: flex; justify-content: center; align-items: center; text-decoration: none; transition: transform 0.2s; cursor: pointer; }
+        .partner-btn:hover { transform: scale(1.05); }
+        .booking-text { color: #003580; font-weight: 800; font-size: 1.4rem; font-family: Arial, sans-serif; }
+        .airbnb-text { color: #FF5A5F; font-weight: 700; font-size: 1.4rem; font-family: 'Inter', sans-serif; display: flex; align-items: center; gap: 0.5rem; }
+        
+        /* Newsletter */
+        .newsletter-section { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; text-align: center; }
+        .newsletter-section h4 { font-size: 1.3rem; font-weight: 500; color: var(--white); margin-bottom: 1rem; }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float { position: fixed; bottom: 30px; left: 30px; background-color: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0,0,0,0.3); z-index: 100; transition: transform 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+        .whatsapp-float svg { width: 35px; height: 35px; fill: currentColor; }
+
+    </style>
+</head>
+<body>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/254757800014" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-23.2-115-65.1-157zM223.9 414.7c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 334.1l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+        </svg>
+    </a>
+
+    <!-- HEADER & LOGO -->
+    <header id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo-container">
+                <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="4"/>
+                    <text x="50" y="62" font-family="Arial, sans-serif" font-weight="bold" font-size="38" fill="currentColor" text-anchor="middle">CVH</text>
+                </svg>
+                <div class="logo-text-wrapper">
+                    <span class="logo-text">Canopy View Hotel</span>
+                    <span class="logo-tagline">Infinite Luxury</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="#rooms">Suites</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content fade-up">
+            <span class="welcome-badge">Your Home Away From Home</span>
+            <h1 class="serif">Step Into a World of Pure Comfort.</h1>
+            <p>Experience unparalleled hospitality. Whether you are here for business or a peaceful retreat, every detail is designed for your absolute relaxation and peace of mind.</p>
+        </div>
+        
+        <!-- BOOKING WIDGET -->
+        <div class="booking-wrapper">
+            <div class="container">
+                <div class="booking-widget fade-up" style="transition-delay: 0.3s;">
+                    <div class="input-group">
+                        <label>Arrival Date</label>
+                        <input type="date">
+                    </div>
+                    <div class="input-group">
+                        <label>Departure Date</label>
+                        <input type="date">
+                    </div>
+                    <div class="input-group">
+                        <label>Guests</label>
+                        <select>
+                            <option>1 Adult</option>
+                            <option selected>2 Adults</option>
+                            <option>Family (2 Adults, 2 Kids)</option>
+                        </select>
+                    </div>
+                    <div class="input-group" style="min-width: auto;">
+                        <!-- UPDATED BUTTON: Redirects to Booking.com in a new tab -->
+                        <button class="btn-primary" onclick="window.open('https://www.booking.com/hotel/ke/canopy-view.en-gb.html', '_blank')">Reserve Your Stay</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROOMS & SUITES SECTION -->
+    <section id="rooms" class="section-padding container">
+        <div class="text-center fade-up">
+            <h2 class="section-title">Rooms & Suites</h2>
+            <p class="section-subtitle">Sink into plush bedding and wake up to breathtaking views. Our accommodations are tailored to provide a flawless night's sleep.</p>
+        </div>
+        
+        <div class="grid-layout">
+            <div class="room-card fade-up">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=800&q=80" alt="Deluxe Room">
+                </div>
+                <div class="room-details">
+                    <h3 class="serif">Deluxe Room</h3>
+                    <div class="room-price">Ksh 7,500 <span>/ night</span></div>
+                    <ul class="amenities-list">
+                        <li>✓ High-Speed Free Wi-Fi</li>
+                        <li>✓ Private Balcony View</li>
+                        <li>✓ Gourmet Breakfast Included</li>
+                    </ul>
+                    <!-- Also redirects to Booking.com when viewing details -->
+                    <button class="btn-outline" onclick="window.open('https://www.booking.com/hotel/ke/canopy-view.en-gb.html', '_blank')">View & Book</button>
+                </div>
+            </div>
+            
+            <div class="room-card fade-up" style="transition-delay: 0.2s;">
+                <div class="img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Canopy Suite">
+                </div>
+                <div class="room-details">
+                    <h3 class="serif">Canopy Suite</h3>
+                    <div class="room-price">Ksh 12,000 <span>/ night</span></div>
+                    <ul class="amenities-list">
+                        <li>✓ Premium Dedicated Wi-Fi</li>
+                        <li>✓ Spacious Lounge Area</li>
+                        <li>✓ Full Board Dining Available</li>
+                    </ul>
+                    <button class="btn-outline" onclick="window.open('https://www.booking.com/hotel/ke/canopy-view.en-gb.html', '_blank')">View & Book</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW FOOTER / CONTACT SECTION -->
+    <footer id="contact">
+        <div class="container fade-up">
+            <div class="footer-grid">
+                
+                <!-- Address Column -->
+                <div class="footer-col">
+                    <h4>Our Address</h4>
+                    <p style="font-weight: 500; color: var(--white); margin-bottom: 0.2rem;">Canopy View Hotel</p>
+                    <p>Kinoru Stadium Road</p>
+                    <p>P.O Box 37344 – 00100</p>
+                    <p>Meru , Kenya</p>
+                </div>
+
+                <!-- Reservation Column -->
+                <div class="footer-col">
+                    <h4>Reservation</h4>
+                    <p>Tel.: <a href="tel:+254757800014">+254 757 800 014</a></p>
+                    <p>Tel: <a href="tel:+254788139770">+254 788 139 770</a></p>
+                    <p style="margin-top: 1.5rem;"><a href="mailto:info@canopyviewhotel.co.ke">info@canopyviewhotel.co.ke</a></p>
+                </div>
+
+                <!-- Book On Platforms Column -->
+                <div class="footer-col">
+                    <h4>Book Our Rooms On</h4>
+                    <div class="partner-links">
+                        <!-- UPDATED BUTTON: Redirects to Booking.com URL -->
+                        <a href="https://www.booking.com/hotel/ke/canopy-view.en-gb.html" target="_blank" rel="noopener noreferrer" class="partner-btn">
+                            <span class="booking-text">Booking.com</span>
+                        </a>
+                        <!-- Leaving Airbnb link empty since no URL was provided, but it's ready -->
+                        <a href="#" target="_blank" class="partner-btn">
+                            <span class="airbnb-text">
+                                <svg width="24" height="24" viewBox="0 0 32 32" fill="#FF5A5F" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M16 1.505c-4.108 0-7.79 2.53-9.52 6.353-.884 1.954-1.328 4.094-1.328 6.362 0 6.136 4.394 13.067 10.373 15.918a1.134 1.134 0 0 0 .95 0C22.454 27.287 26.848 20.356 26.848 14.22c0-2.268-.444-4.408-1.328-6.362-1.73-3.823-5.412-6.353-9.52-6.353zm0 2.228c3.27 0 6.22 2.015 7.625 5.112.72 1.59 1.082 3.327 1.082 5.175 0 3.23-1.636 6.965-4.305 10.395-2.022 2.6-4.205 4.67-4.402 4.86-.197-.19-2.38-2.26-4.402-4.86-2.67-3.43-4.305-7.165-4.305-10.395 0-1.848.36-3.586 1.082-5.175C9.78 5.748 12.73 3.733 16 3.733zm0 7.37c-1.88 0-3.404 1.543-3.404 3.447 0 1.905 1.524 3.448 3.404 3.448 1.88 0 3.404-1.543 3.404-3.448 0-1.904-1.524-3.447-3.404-3.447z"/>
+                                </svg>
+                                airbnb
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Newsletter Section -->
+            <div class="newsletter-section">
+                <h4>Newsletter</h4>
+                <p style="font-size: 0.9rem; color: #cbd5e1;">Subscribe to get the latest updates and exclusive offers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT -->
+    <script>
+        // Sticky Header Effect
+        const header = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Fade-Up Animation on Scroll
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
